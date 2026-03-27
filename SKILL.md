@@ -121,22 +121,6 @@ class MyStrategy(Strategy):
 - Set `df['y'] = 1` (buy), `-1` (sell), `0` (hold)
 - Accept `trial` parameter for Optuna optimization
 
-## Known Issues
-
-### MacdStrategy — pandas compatibility error
-`MacdStrategy` (and similar EMA-based strategies) may crash with newer pandas versions:
-```
-AttributeError: 'Series' object has no attribute 'EMA'
-```
-**Workaround:** Use `KeepPositionStrategy` (buy-and-hold baseline) or a custom strategy
-with `ta-lib` directly:
-```python
-import talib
-ema = talib.EMA(df['Close'].values, timeperiod=12)
-```
-Alternatively, `RsiStrategy` and `BollingerBandsStrategy` use `ta-lib` internally and are
-unaffected by this issue.
-
 ## Typical workflow
 
 ```bash
