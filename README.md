@@ -16,7 +16,9 @@ fintics/
 ## Prerequisites
 
 ```bash
-brew install ta-lib   # macOS (required before pip install)
+# macOS (both libraries required before pip install)
+brew install ta-lib
+brew install libomp   # required for fintics on macOS — missing this causes OSError on import
 pip install fintics
 ```
 

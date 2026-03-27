@@ -12,8 +12,9 @@ Trading bot framework for backtesting and strategy optimization.
 ## Prerequisites
 
 ```bash
-# macOS
+# macOS (both required — missing libomp causes OSError: Library not loaded: @rpath/libomp.dylib)
 brew install ta-lib
+brew install libomp
 pip install fintics
 
 # Ubuntu/Debian
@@ -119,6 +120,22 @@ class MyStrategy(Strategy):
 - File name must match class name (e.g. `MyStrategy.py` → `class MyStrategy`)
 - Set `df['y'] = 1` (buy), `-1` (sell), `0` (hold)
 - Accept `trial` parameter for Optuna optimization
+
+## Known Issues
+
+### MacdStrategy — pandas compatibility error
+`MacdStrategy` (and similar EMA-based strategies) may crash with newer pandas versions:
+```
+AttributeError: 'Series' object has no attribute 'EMA'
+```
+**Workaround:** Use `KeepPositionStrategy` (buy-and-hold baseline) or a custom strategy
+with `ta-lib` directly:
+```python
+import talib
+ema = talib.EMA(df['Close'].values, timeperiod=12)
+```
+Alternatively, `RsiStrategy` and `BollingerBandsStrategy` use `ta-lib` internally and are
+unaffected by this issue.
 
 ## Typical workflow
 
